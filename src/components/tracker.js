@@ -76,7 +76,8 @@ const i18n = {
       "** Gleitender Mittelwert (12 Monate) um 3 Monate zeitverzögert um Stand bei Verhandlungen widerzuspiegeln.",
       "*** Gleitender Mittelwert über 48 Monate um langfristiges Produktivitätswachstum widerzuspiegeln.",
       "Tariflohnindex: Basis 2006 und 2016 verkettet",
-      "Produktivitätsindex: Statistik Austria, Volkswirtschaftliche Gesamtrechnung (vierteljährlich, unbereinigt), WIFO-Datenbank; reales BIP je Erwerbstätigen bzw. je geleisteter Arbeitsstunde (Arbeitszeitvolumen), Quartalswerte auf Monate fortgeschrieben",
+      "Produktivitätsindex: reales BIP je Arbeitsstunde bzw. je Erwerbstätigen, Quartalswerte;",
+      "Statistik Austria (VGR, unbereinigt), WIFO-Datenbank",
       "Verbraucherpreisindex: Gesamtindex Basis 2010, 2015 und 2020 verkettet, Gruppen VPI 2005 (COICOP 2018)"
     ],
     inputs: {
@@ -152,7 +153,8 @@ const i18n = {
       "** Moving average (12 months), lagged by 3 months to reflect the state at the time of the negotiations.",
       "*** Moving average over 48 months to reflect long-term productivity growth.",
       "Collective wage index: base 2006 and 2016, chain-linked",
-      "Productivity index: Statistik Austria, national accounts (quarterly, not adjusted), WIFO database; real GDP per person employed or per hour worked (volume of hours worked), quarterly values carried forward to months",
+      "Productivity index: real GDP per hour worked or per person employed, quarterly values;",
+      "Statistik Austria (national accounts, not adjusted), WIFO database",
       "Consumer price index: overall index base 2010, 2015 and 2020, chain-linked; groups CPI 2005 (COICOP 2018)"
     ],
     inputs: {
@@ -229,9 +231,10 @@ const germanTime = {
   shortMonths: ["Jan", "Feb", "Mar", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"]
 };
 
-// The main notebook used font "FFDaxPro", the scenario notebook "Century Gothic". German pages use German
-// number and month formats; English pages Vega's default (en-US) formats.
-export function makeConfig({font = "FFDaxPro", lang = "de"} = {}) {
+// Font must match what style.css renders (svg text: "Century Gothic"), otherwise Vega sizes legends for a
+// narrower font and labels overlap (the notebook's "FFDaxPro" is not loaded on the site). German pages use
+// German number and month formats; English pages Vega's default (en-US) formats.
+export function makeConfig({font = "Century Gothic", lang = "de"} = {}) {
   const time = lang === "de" ? germanTime : null;
   const number = lang === "de" ? {decimal: ",", thousands: ".", grouping: [3]} : {decimal: ".", thousands: ",", grouping: [3]};
   return {
@@ -965,7 +968,7 @@ export function scenarioChart({viz, Zeit, months}, {lang = "de"} = {}) {
     startIndexDate: formatDate(parseDate(months[Zeit[0]])),
     endIndexDate: formatDate(parseDate(months[Zeit[0] + 12])),
     lang,
-    config: makeConfig({font: "Century Gothic", lang})
+    config: makeConfig({lang})
   });
 }
 

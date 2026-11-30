@@ -48,19 +48,15 @@ Zum anderen kann unter "Index" ausgewählt werden, welche Indikatoren im Hauptpa
 
 Da die Indizes saisonalen Schwankungen unterliegen, werden sie standardmäßig als gleitender Mittelwert über die letzten 12 Monate dargestellt, welcher aber unter der Option "Glättung" ausgeschaltet werden kann. In diesem Fall kann man z. B. für einzelne Branchen und Kollektivverträge gut erkennen, zu welchem Zeitpunkt die Tariflohnerhöhungen stattgefunden haben.
 
-Darüber hinaus lässt sich unter "Indexbasis" bestimmen, ob die Durchschnittswerte der ersten 12 Monate des gewählten Zeitraums (Ausgangsjahr) oder der erste dargestellte Monat (Ausgangsmonat) der Indizes auf 100 gesetzt werden sollen. Gemeinsam mit der Auswahl des Betrachtungszeitraums kann so selbst ausgeschlossen werden, dass die Wahl der Indexbasis die beobachteten Ergebnisse beeinflusst. Unter "Werte" lässt sich außerdem einstellen, ob die Entwicklung der Indizes oder deren Veränderung gegenüber dem Vorjahresmonat gezeigt werden soll. Für besonders Experimentierfreudige gibt es unterhalb der Grafik noch die Möglichkeit, auch Produktivitäts- und Verbraucherpreisindex zu variieren.
+Darüber hinaus lässt sich unter "Indexbasis" bestimmen, ob die Durchschnittswerte der ersten 12 Monate des gewählten Zeitraums (Ausgangsjahr) oder der erste dargestellte Monat (Ausgangsmonat) der Indizes auf 100 gesetzt werden sollen. Gemeinsam mit der Auswahl des Betrachtungszeitraums kann so selbst ausgeschlossen werden, dass die Wahl der Indexbasis die beobachteten Ergebnisse beeinflusst. Unter "Werte" lässt sich außerdem einstellen, ob die Entwicklung der Indizes oder deren Veränderung gegenüber dem Vorjahresmonat gezeigt werden soll. Für besonders Experimentierfreudige gibt es außerdem die Möglichkeit, auch Produktivitäts- und Verbraucherpreisindex zu variieren.
 
-<div class="inner-div">${inputs.Sparte}</div>
-<div class="inner-div">${inputs.checkboxes}</div>
-<div class="inner-div">${inputs.Glättung}</div>
-<div class="inner-div">${inputs.Methode}</div>
-<div class="inner-div">${inputs.Index}</div>
-<div class="inner-div">${inputs.Zeit}</div>
-<div class="inner-div">${trackerChart(tracker, logoUrl)}</div>
-<div class="inner-div">${inputs.Einheit}</div>
-<!-- Produktivitätsindex-Auswahl (inputs.Sektor) vorerst ausgeblendet: derzeit nur "Gesamt (VGR-Daten; Alle Sektoren)" verfügbar. Zum Einblenden wieder ein inner-div mit inputs.Sektor einfügen. -->
-<div class="inner-div">${inputs.Produktgruppe}</div>
-<div class="inner-div download">${downloadButton(tracker)}</div>
+<!-- Tracker: on wide screens controls left, chart right (see .tracker in style.css); otherwise stacked.
+Produktivitätsindex-Auswahl (inputs.Sektor) vorerst ausgeblendet: derzeit nur "Gesamt (VGR-Daten; Alle Sektoren)" verfügbar. Zum Einblenden in tracker-extra einfügen. -->
+<div class="tracker">
+  <div class="tracker-controls">${inputs.Sparte}${inputs.checkboxes}${inputs.Glättung}${inputs.Methode}${inputs.Index}${inputs.Zeit}</div>
+  <div class="tracker-chart">${trackerChart(tracker, logoUrl)}</div>
+  <div class="tracker-extra">${inputs.Einheit}${inputs.Produktgruppe}<div class="download">${downloadButton(tracker)}</div></div>
+</div>
 
 Das unten abgebildete Szenario "Metaller-Verhandlungen" zeigt beispielhaft für die Metallindustrie (Fachverband Bergwerke und Stahl) die Entwicklung des Tariflohnindex (TLI), des Verbraucherpreisindex (VPI), der laufenden Reallöhne und die Komponenten der Benya-Formel über die letzten sechs Lohnrunden (72 Monate ab Oktober 2020). Damit sind die Kollektivvertragsabschlüsse von November 2020 bis November 2025 abgebildet (Datenstand: August 2026).
 

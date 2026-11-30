@@ -50,19 +50,15 @@ Secondly, under "Index" it is possible to select which indicators are to be disp
 
 As the indices are subject to seasonal fluctuations, they are shown by default as a moving average over the last 12 months, but this can be switched off under the option "Smoothing". In this case it is easy to see, for example, for individual sectors and collective agreements, at which point in time the collective wage increases took place.
 
-Furthermore, under "Index base" it can be determined whether the average values of the first 12 months of the selected period (starting year) or the first month shown (starting month) of the indices should be set to 100. Together with the selection of the observation period, it can thus be excluded that the choice of the index base influences the observed results. Under "Values" you can also set whether the development of the indices or their change compared to the same month of the previous year should be shown. For those who are particularly keen to experiment, there is also the option below the graph to vary the productivity and consumer price index.
+Furthermore, under "Index base" it can be determined whether the average values of the first 12 months of the selected period (starting year) or the first month shown (starting month) of the indices should be set to 100. Together with the selection of the observation period, it can thus be excluded that the choice of the index base influences the observed results. Under "Values" you can also set whether the development of the indices or their change compared to the same month of the previous year should be shown. For those who are particularly keen to experiment, there is also the option to vary the productivity and consumer price index.
 
-<div class="inner-div">${inputs.Sparte}</div>
-<div class="inner-div">${inputs.checkboxes}</div>
-<div class="inner-div">${inputs.Glättung}</div>
-<div class="inner-div">${inputs.Methode}</div>
-<div class="inner-div">${inputs.Index}</div>
-<div class="inner-div">${inputs.Zeit}</div>
-<div class="inner-div">${trackerChart(tracker, logoUrl)}</div>
-<div class="inner-div">${inputs.Einheit}</div>
-<!-- Productivity index select (inputs.Sektor) hidden for now: only "Gesamt (VGR-Daten; Alle Sektoren)" is available. To show it again, add back an inner-div with inputs.Sektor. -->
-<div class="inner-div">${inputs.Produktgruppe}</div>
-<div class="inner-div download">${downloadButton(tracker)}</div>
+<!-- Tracker: on wide screens controls left, chart right (see .tracker in style.css); otherwise stacked.
+Productivity index select (inputs.Sektor) hidden for now: only "Gesamt (VGR-Daten; Alle Sektoren)" is available. To show it again, add it to tracker-extra. -->
+<div class="tracker">
+  <div class="tracker-controls">${inputs.Sparte}${inputs.checkboxes}${inputs.Glättung}${inputs.Methode}${inputs.Index}${inputs.Zeit}</div>
+  <div class="tracker-chart">${trackerChart(tracker, logoUrl)}</div>
+  <div class="tracker-extra">${inputs.Einheit}${inputs.Produktgruppe}<div class="download">${downloadButton(tracker)}</div></div>
+</div>
 
 The "Metalworkers' Negotiations" scenario shows, by way of example for the metal industry (Fachverband Bergwerke und Stahl), the development of the Collective Wage Index (TLI), the Consumer Price Index (CPI), current real wages and the components of the Benya formula over the last six wage rounds (72 months from October 2020). It thus covers the collective agreements from November 2020 to November 2025 (data as of August 2026).
 

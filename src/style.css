@@ -72,9 +72,88 @@
 }
 
 /* Vertical spacing between the control rows. */
-#observablehq-main .inner-div form {
+#observablehq-main .inner-div form,
+#observablehq-main .tracker form {
   margin-top: 8px;
   margin-bottom: 8px;
+}
+
+/* Main tracker. Narrow screens: controls, chart, further controls stacked in the 800px column. */
+.tracker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "controls" "chart" "extra";
+  width: 800px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.tracker-controls { grid-area: controls; }
+.tracker-chart { grid-area: chart; }
+.tracker-extra { grid-area: extra; }
+
+.tracker form {
+  width: 100% !important;
+}
+
+/* Wide screens: controls in a column on the left, chart on the right; wider than the text column. */
+@media (min-width: 1240px) {
+  .tracker {
+    grid-template-columns: 300px 800px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "controls chart" "extra chart";
+    column-gap: 40px;
+    width: 1140px;
+    max-width: none;
+    margin-left: calc(50% - 570px);
+  }
+
+  /* Labels above their control, controls as wide as the column ("#observablehq-main" outranks the
+     Observable Inputs styles, which are injected after this file). */
+  #observablehq-main .tracker form {
+    --input-width: 100% !important;
+    display: block;
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+
+  #observablehq-main .tracker form > label {
+    --label-width: auto !important;
+    display: block;
+    width: auto !important;
+    margin-bottom: 4px;
+    padding: 0;
+    font-weight: bold;
+  }
+
+  #observablehq-main .tracker form > div {
+    width: 100% !important;
+  }
+
+  #observablehq-main .tracker select {
+    width: 100%;
+  }
+
+  /* Period slider: full width, months on their own line below. */
+  #observablehq-main .tracker form > div:has(.range-slider) {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  #observablehq-main .tracker .range-slider {
+    flex: 1 1 100% !important;
+    width: auto !important;
+  }
+
+  #observablehq-main .tracker .range-slider + output {
+    margin: 4px 0 0 0 !important;
+  }
+
+  .tracker-extra {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #ccc;
+  }
 }
 
 
