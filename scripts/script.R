@@ -345,71 +345,72 @@ TLI <- TLI_WKO |>
 
 # PROD --------------------------------------------------------------------
 
-l <- od_list()
-
-check_new <- l |> filter(str_detect(id ,"OGD_prod")) |> filter(startsWith(label, "Produkt"))
-
-od_series <- names |>
-  filter(
-    series %in% c(
-      "Produktivitätsindex 2010",
-      "Produktivitätsindex 2015",
-      "Produktivitätsindex 2021"
-    )
-  )
-
-PROD <- NULL
-
-for (i in 1:nrow(od_series)) {
-  temp <- od_table(od_series[i, 1] |> pull())
-  temp <- temp$tabulate()
-  temp <- gather(temp, "Sektor", "Produktivitätsindex", 2:ncol(temp))
-  names(temp) <- c("Monat", "Sektor", "Produktivitätsindex")
-  temp$Einheit <- od_series[i, 2] |> pull()
-  temp$series <- od_series[i, 3] |> pull()
-  PROD <- rbind(PROD, temp)
-}
-
-check_names_new <- PROD |> select(Sektor, series) |> distinct()
-
-PROD <- PROD |>
-  # filter(Sektor == "Productivity index per employed") |>
-  arrange(Monat, Einheit, Sektor) |>
-  mutate(
-    Sektor = ifelse(
-      Sektor %in% c(
-        "Productivity index per hour worked in total",
-        "Productivity index per employed"
-      ),
-      "Total",
-      Sektor
-    )
-  )
-
-adj_factor_2015 <- PROD |>
-  filter(startsWith(as.character(Monat), "2015")) |>
-  spread(key = series, value = Produktivitätsindex) |>
-  mutate(adj_factor = `Produktivitätsindex 2015`/`Produktivitätsindex 2010`) |>
-  group_by(Sektor, Einheit) |>
-  summarize(adj_factor_2015 = mean(adj_factor))
-
-adj_factor_2021 <- PROD |>
-  filter(startsWith(as.character(Monat), "2021")) |>
-  spread(key = series, value = Produktivitätsindex) |>
-  mutate(adj_factor = `Produktivitätsindex 2021`/`Produktivitätsindex 2015`) |>
-  group_by(Sektor, Einheit) |>
-  summarize(adj_factor_2021 = mean(adj_factor))
-
-PROD <- PROD |>
-  left_join(adj_factor_2015) |>
-  left_join(adj_factor_2021) |>
-  mutate(Produktivitätsindex = case_when(
-    series == "Produktivitätsindex 2015" ~ Produktivitätsindex / adj_factor_2015,
-    series == "Produktivitätsindex 2021" ~ Produktivitätsindex / adj_factor_2021 / adj_factor_2015,
-    TRUE ~ Produktivitätsindex
-  )) |>
-  filter(!(series == "Produktivitätsindex 2010" & Monat >= "2015-01-01")) |>
-  filter(!(series == "Produktivitätsindex 2015" & Monat >= "2021-01-01"))
+# Disabled for now: only "Gesamt (VGR-Daten; Alle Sektoren)" (see PVGR below) is used.
+# l <- od_list()
+#
+# check_new <- l |> filter(str_detect(id ,"OGD_prod")) |> filter(startsWith(label, "Produkt"))
+#
+# od_series <- names |>
+#   filter(
+#     series %in% c(
+#       "Produktivitätsindex 2010",
+#       "Produktivitätsindex 2015",
+#       "Produktivitätsindex 2021"
+#     )
+#   )
+#
+# PROD <- NULL
+#
+# for (i in 1:nrow(od_series)) {
+#   temp <- od_table(od_series[i, 1] |> pull())
+#   temp <- temp$tabulate()
+#   temp <- gather(temp, "Sektor", "Produktivitätsindex", 2:ncol(temp))
+#   names(temp) <- c("Monat", "Sektor", "Produktivitätsindex")
+#   temp$Einheit <- od_series[i, 2] |> pull()
+#   temp$series <- od_series[i, 3] |> pull()
+#   PROD <- rbind(PROD, temp)
+# }
+#
+# check_names_new <- PROD |> select(Sektor, series) |> distinct()
+#
+# PROD <- PROD |>
+#   # filter(Sektor == "Productivity index per employed") |>
+#   arrange(Monat, Einheit, Sektor) |>
+#   mutate(
+#     Sektor = ifelse(
+#       Sektor %in% c(
+#         "Productivity index per hour worked in total",
+#         "Productivity index per employed"
+#       ),
+#       "Total",
+#       Sektor
+#     )
+#   )
+#
+# adj_factor_2015 <- PROD |>
+#   filter(startsWith(as.character(Monat), "2015")) |>
+#   spread(key = series, value = Produktivitätsindex) |>
+#   mutate(adj_factor = `Produktivitätsindex 2015`/`Produktivitätsindex 2010`) |>
+#   group_by(Sektor, Einheit) |>
+#   summarize(adj_factor_2015 = mean(adj_factor))
+#
+# adj_factor_2021 <- PROD |>
+#   filter(startsWith(as.character(Monat), "2021")) |>
+#   spread(key = series, value = Produktivitätsindex) |>
+#   mutate(adj_factor = `Produktivitätsindex 2021`/`Produktivitätsindex 2015`) |>
+#   group_by(Sektor, Einheit) |>
+#   summarize(adj_factor_2021 = mean(adj_factor))
+#
+# PROD <- PROD |>
+#   left_join(adj_factor_2015) |>
+#   left_join(adj_factor_2021) |>
+#   mutate(Produktivitätsindex = case_when(
+#     series == "Produktivitätsindex 2015" ~ Produktivitätsindex / adj_factor_2015,
+#     series == "Produktivitätsindex 2021" ~ Produktivitätsindex / adj_factor_2021 / adj_factor_2015,
+#     TRUE ~ Produktivitätsindex
+#   )) |>
+#   filter(!(series == "Produktivitätsindex 2010" & Monat >= "2015-01-01")) |>
+#   filter(!(series == "Produktivitätsindex 2015" & Monat >= "2021-01-01"))
 
 
 # PVGR -------------------------------------------------------------------------
@@ -426,17 +427,28 @@ for (i in 1:nrow(wds_series)) {
   PVGR <- rbind(PVGR, temp)
 }
 
-PVGR <- PVGR |> 
-  filter(Monat > "2009-12-01") |>
+PVGR <- PVGR |>
+  mutate(Monat = as.Date(Monat)) |>
+  filter(Monat > "2009-12-01")
+
+# Monthly grid (previously taken from the OGD PROD months) so quarterly values are filled down.
+# Extends to the last month of the latest quarter.
+PVGR_months <- tibble(Monat = seq(
+  min(PVGR$Monat),
+  seq(max(PVGR$Monat), by = "month", length.out = 3)[3],
+  by = "month"
+))
+
+PVGR <- PVGR |>
   spread(key = "Indikator", value = "Produktivitätsindex") |>
-  full_join(PROD |> select(Monat) |> distinct()) |>
+  full_join(PVGR_months, by = "Monat") |>
   mutate(
-    `Produktivitätsindex je unselbstständig Beschäftigten` = `Bruttoinlandsprodukt, real - unbereinigt` / `Erwerbstätige (Beschäftigungsverhältnisse) Insgesamt - unbereinigt`,
+    `Produktivitätsindex je Erwerbstätigen` =`Bruttoinlandsprodukt, real - unbereinigt` / `Erwerbstätige (Beschäftigungsverhältnisse) Insgesamt - unbereinigt`,
     `Produktivitätsindex je geleisteter Arbeitsstunde` = `Bruttoinlandsprodukt, real - unbereinigt` / `Arbeitszeitvolumen Erwerbstätige Insgesamt - unbereinigt`
   ) |>
   select(
     Monat,
-    `Produktivitätsindex je unselbstständig Beschäftigten`,
+    `Produktivitätsindex je Erwerbstätigen`,
     `Produktivitätsindex je geleisteter Arbeitsstunde`,
     series
   ) |>
@@ -445,9 +457,10 @@ PVGR <- PVGR |>
   gather(value = "Produktivitätsindex", key = "Einheit", 2:3) |>
   mutate(Sektor = "Gesamt (VGR-Daten; Alle Sektoren)")
 
-PROD <- PROD |>
-  select(-adj_factor_2015, -adj_factor_2021) |>
-  add_row(PVGR)
+# PROD <- PROD |>
+#   select(-adj_factor_2015, -adj_factor_2021) |>
+#   add_row(PVGR)
+PROD <- PVGR
 
 
 # INFL -------------------------------------------------------------------------
@@ -570,23 +583,23 @@ PROD <- PROD |>
   filter(Monat > "2009-12-01") |>
   filter(!is.nan(Produktivitätsindex)) |>
   filter(Sektor %in% c(
-    "Total",
-    "Gesamt (VGR-Daten; Alle Sektoren)",
+    # "Total",
+    "Gesamt (VGR-Daten; Alle Sektoren)"
     # "Intermediate goods <A>",
     # "Mining and quarrying <B>",
     # "Capital goods <B>",
-    "Manufacturing <C>",
+    # "Manufacturing <C>",
     # "Electricity, gas, steam and air conditioning supply <D>",
     # "Energy <E>",
-    "Construction <F>"
-  )) |>
-  mutate(Sektor = fct_recode(
-    Sektor,
-    "Produzierender Bereich (ÖNACE Abschnitte B-F)" = "Total",
-    "Herstellung von Waren" = "Manufacturing <C>",
-    # "Energieversorgung" = "Energy <E>",
-    "Bau" = "Construction <F>",
+    # "Construction <F>"
   ))
+  # mutate(Sektor = fct_recode(
+  #   Sektor,
+  #   "Produzierender Bereich (ÖNACE Abschnitte B-F)" = "Total",
+  #   "Herstellung von Waren" = "Manufacturing <C>",
+  #   # "Energieversorgung" = "Energy <E>",
+  #   "Bau" = "Construction <F>",
+  # ))
 
 VPI <- VPI |>
   filter(Monat > "2009-12-01") |>

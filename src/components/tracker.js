@@ -41,6 +41,168 @@ export const colors = [
   "#2d5b5e"
 ];
 
+// --- Labels ------------------------------------------------------------------
+// Data keys stay German (they are column names and input values); only what is shown is translated.
+
+const i18n = {
+  de: {
+    series: {
+      Tariflohnindex: "Tariflohnindex",
+      Produktivitätsindex: "Produktivitätsindex",
+      Verbraucherpreisindex: "Verbraucherpreisindex",
+      Benyaindex: "Benyaindex",
+      Reallohnindex: "Reallohnindex",
+      rollierendeInflation: "Rollierende Inflation**",
+      langfristigesProduktivitätswachstum: "Produktivitätsgewinne***",
+      Lohnerhöhung: "Lohnerhöhung"
+    },
+    index: "Index",
+    base: (from, to) => `Durchschnitt ${from} bis ${to} = 100`,
+    change: "Veränderung des Index",
+    changeSub: "im Vergleich zum Vorjahresmonat",
+    real: "Reallohnentwicklung",
+    realSub: "Tariflohn - Inflation",
+    benya: "Benya-Formel",
+    benyaSub: "Grundlage der Lohnforderungen",
+    lines: "Linien",
+    areas: "Flächen",
+    tipIndexValue: "Indexwert",
+    tipChange: "Veränderung",
+    tipValue: "Wert",
+    tipMonth: "Monat",
+    footnotes: [
+      "Q: Statistik Austria, Eigene Berechnungen",
+      "* Produktivitätsindex wird aufgrund starker Schwankungen immer als gleitender Mittelwert (12 Monate) dargestellt.",
+      "** Gleitender Mittelwert (12 Monate) um 3 Monate zeitverzögert um Stand bei Verhandlungen widerzuspiegeln.",
+      "*** Gleitender Mittelwert über 48 Monate um langfristiges Produktivitätswachstum widerzuspiegeln.",
+      "Tariflohnindex: Basis 2006 und 2016 verkettet",
+      "Produktivitätsindex: Statistik Austria, Volkswirtschaftliche Gesamtrechnung (vierteljährlich, unbereinigt), WIFO-Datenbank; reales BIP je Erwerbstätigen bzw. je geleisteter Arbeitsstunde (Arbeitszeitvolumen), Quartalswerte auf Monate fortgeschrieben",
+      "Verbraucherpreisindex: Gesamtindex Basis 2010, 2015 und 2020 verkettet, Gruppen VPI 2005 (COICOP 2018)"
+    ],
+    inputs: {
+      sparte: "Tariflohn",
+      groups: ["Insgesamt", "WKO-Systematik", "Kollektivverträge", "Gruppen"],
+      index: "Index",
+      smoothing: "Glättung*",
+      movingAverages: "gleitende Mittelwerte",
+      method: "Indexbasis",
+      startYear: "Ausgangsjahr",
+      startMonth: "Ausgangsmonat",
+      values: "Werte",
+      indexValue: "Indexwert",
+      changeValue: "Veränderung",
+      period: "Zeitraum",
+      productivityPer: "Produktivität pro",
+      perHour: "Arbeitsstunde",
+      perPerson: "Erwerbstätigen",
+      productivity: "Produktivitätsindex",
+      cpi: "Verbraucherpreisindex"
+    },
+    download: {
+      label: "Ausgewählte Daten herunterladen",
+      title: "Excel-Datei (.xlsx)",
+      month: "Monat",
+      sheetChange: "Veränderung ggü. Vorjahr",
+      sheetBenya: "Benya-Formel",
+      sheetReal: "Reallohnentwicklung",
+      period: "Zeitraum",
+      to: "bis",
+      base: "Indexbasis",
+      smoothing: "Glättung",
+      smoothingOn: "gleitender Mittelwert (12 Monate)",
+      smoothingOff: "keine",
+      sheetMainInfo: "Blatt Index / Veränderung",
+      indexValues: "Indexwerte",
+      yoy: "Veränderung gegenüber dem Vorjahresmonat",
+      sheetBenyaInfo: "Blatt Benya-Formel",
+      sheetRealInfo: "Blatt Reallohnentwicklung",
+      vsBase: "Veränderung gegenüber der Indexbasis",
+      downloaded: "Heruntergeladen",
+      dateLocale: "de-AT"
+    }
+  },
+  en: {
+    series: {
+      Tariflohnindex: "Collective wage index",
+      Produktivitätsindex: "Productivity index",
+      Verbraucherpreisindex: "Consumer price index",
+      Benyaindex: "Benya index",
+      Reallohnindex: "Real wage index",
+      rollierendeInflation: "Rolling inflation**",
+      langfristigesProduktivitätswachstum: "Productivity gains***",
+      Lohnerhöhung: "Wage increase"
+    },
+    index: "Index",
+    base: (from, to) => `Average ${from} to ${to} = 100`,
+    change: "Change in the index",
+    changeSub: "compared with the same month of the previous year",
+    real: "Real wage development",
+    realSub: "Collective wages - inflation",
+    benya: "Benya formula",
+    benyaSub: "Basis of wage demands",
+    lines: "Lines",
+    areas: "Areas",
+    tipIndexValue: "Index value",
+    tipChange: "Change",
+    tipValue: "Value",
+    tipMonth: "Month",
+    footnotes: [
+      "Source: Statistik Austria, own calculations",
+      "* Due to strong fluctuations, the productivity index is always shown as a moving average (12 months).",
+      "** Moving average (12 months), lagged by 3 months to reflect the state at the time of the negotiations.",
+      "*** Moving average over 48 months to reflect long-term productivity growth.",
+      "Collective wage index: base 2006 and 2016, chain-linked",
+      "Productivity index: Statistik Austria, national accounts (quarterly, not adjusted), WIFO database; real GDP per person employed or per hour worked (volume of hours worked), quarterly values carried forward to months",
+      "Consumer price index: overall index base 2010, 2015 and 2020, chain-linked; groups CPI 2005 (COICOP 2018)"
+    ],
+    inputs: {
+      sparte: "Collective wages",
+      groups: ["Total", "WKO classification", "Collective agreements", "Groups"],
+      index: "Index",
+      smoothing: "Smoothing*",
+      movingAverages: "moving averages",
+      method: "Index base",
+      startYear: "Starting year",
+      startMonth: "Starting month",
+      values: "Values",
+      indexValue: "Index value",
+      changeValue: "Change",
+      period: "Period",
+      productivityPer: "Productivity per",
+      perHour: "hour worked",
+      perPerson: "person employed",
+      productivity: "Productivity index",
+      cpi: "Consumer price index"
+    },
+    download: {
+      label: "Download selected data",
+      title: "Excel file (.xlsx)",
+      month: "Month",
+      sheetChange: "Change on previous year",
+      sheetBenya: "Benya formula",
+      sheetReal: "Real wage development",
+      period: "Period",
+      to: "to",
+      base: "Index base",
+      smoothing: "Smoothing",
+      smoothingOn: "moving average (12 months)",
+      smoothingOff: "none",
+      sheetMainInfo: "Sheet Index / Change",
+      indexValues: "index values",
+      yoy: "change compared with the same month of the previous year",
+      sheetBenyaInfo: "Sheet Benya formula",
+      sheetRealInfo: "Sheet Real wage development",
+      vsBase: "change compared with the index base",
+      downloaded: "Downloaded",
+      dateLocale: "en-GB"
+    }
+  }
+};
+
+// Vega expression that maps the German key in `field` to its label (falls back to the key).
+const labelExpr = (field, labels) =>
+  Object.entries(labels).reduce((rest, [key, label]) => `${field} === ${JSON.stringify(key)} ? ${JSON.stringify(label)} : ${rest}`, field);
+
 const locale = d3.timeFormatLocale({
   dateTime: "%A, der %e. %B %Y, %X",
   date: "%d.%m.%Y",
@@ -54,6 +216,7 @@ const locale = d3.timeFormatLocale({
 
 export const formatDate = locale.format("%b %Y");
 export const parseDate = d3.timeParse("%Y-%m-%d");
+const dateFormat = (lang) => (lang === "en" ? d3.timeFormat("%b %Y") : formatDate);
 
 const germanTime = {
   dateTime: "%A %e %B %Y, %X",
@@ -66,9 +229,11 @@ const germanTime = {
   shortMonths: ["Jan", "Feb", "Mar", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"]
 };
 
-// The main notebook used font "FFDaxPro" and a German time locale; the scenario notebook used
-// "Century Gothic" and Vega's default time locale.
-export function makeConfig({font = "FFDaxPro", time = germanTime} = {}) {
+// The main notebook used font "FFDaxPro", the scenario notebook "Century Gothic". German pages use German
+// number and month formats; English pages Vega's default (en-US) formats.
+export function makeConfig({font = "FFDaxPro", lang = "de"} = {}) {
+  const time = lang === "de" ? germanTime : null;
+  const number = lang === "de" ? {decimal: ",", thousands: ".", grouping: [3]} : {decimal: ".", thousands: ",", grouping: [3]};
   return {
     view: {stroke: "transparent"},
     facet: {spacing: 5},
@@ -79,7 +244,7 @@ export function makeConfig({font = "FFDaxPro", time = germanTime} = {}) {
     legend: {labelFontSize: 12, titleFontSize: 12, titleFontWeight: "normal"},
     mark: {fontSize: 12},
     locale: {
-      number: {decimal: ",", thousands: ".", grouping: [3]},
+      number,
       ...(time ? {time} : {})
     },
     background: "transparent"
@@ -130,7 +295,7 @@ const themeFlat = `
 :scope .thumb {
   box-sizing: border-box; position: absolute; width: var(--thumb-size); height: var(--thumb-size);
   background: #fcfcfc; top: -4px; border: 1px solid hsl(0,0%,55%);
-  cursor: default; margin: 0;
+  cursor: pointer; margin: 0;
 }
 :scope .thumb:active { box-shadow: inset 0 var(--thumb-size) #0002; }
 :scope .thumb-min { left: calc(-1px - var(--thumb-radius)); }
@@ -376,20 +541,23 @@ const yAxis = (input) => ({
   grid: false
 });
 
-function makeLines(input, selected) {
-  const lines = vl.markLine({point: {fill: "transparent", size: 200}}).encode(
-    vl.x().fieldT("Monat").axis({...xAxis, labelAngle: -0}),
-    vl.y().fieldQ("value").axis(yAxis(input)).scale({zero: false, nice: false}),
-    vl.color()
-      .fieldN("key")
-      .legend({orient: "top-left", symbolType: "stroke", title: null, symbolSize: 200, values: selected})
-      .scale({domain: indices, range: colors}),
-    vl.tooltip([
-      {field: "key", title: "Index"},
-      {field: "value", title: "Indexwert", format: input.tipFormat},
-      {field: "Monat", title: "Monat", type: "temporal", format: "%b %y"}
-    ])
-  );
+function makeLines(input, selected, t) {
+  const lines = vl
+    .markLine({point: {fill: "transparent", size: 200}})
+    .transform(vl.calculate(labelExpr("datum.key", t.series)).as("label"))
+    .encode(
+      vl.x().fieldT("Monat").axis({...xAxis, labelAngle: -0}),
+      vl.y().fieldQ("value").axis(yAxis(input)).scale({zero: false, nice: false}),
+      vl.color()
+        .fieldN("key")
+        .legend({orient: "top-left", symbolType: "stroke", title: null, symbolSize: 200, values: selected, labelExpr: labelExpr("datum.label", t.series)})
+        .scale({domain: indices, range: colors}),
+      vl.tooltip([
+        {field: "label", title: t.index},
+        {field: "value", title: t.tipIndexValue, format: input.tipFormat},
+        {field: "Monat", title: t.tipMonth, type: "temporal", format: "%b %y"}
+      ])
+    );
 
   const text = vl
     .markText({xOffset: 30, fontSize: 15})
@@ -409,16 +577,17 @@ function makeLines(input, selected) {
   return vl.layer(lines, text);
 }
 
-function makeFormel(input, wide) {
+function makeFormel(input, wide, t) {
   const lineData = input.inputData.filter(aq.escape((d) => input.variablesLine.includes(d.key)));
   const areaData = input.inputData
     .filter(aq.escape((d) => input.variablesArea.includes(d.key)))
     .derive({MonatTT: (d) => op.lag(d.Monat, 3)})
     .derive({MonatTT: (d) => op.lag(d.MonatTT, 3)});
+  const domain = [...indices, "rollierendeInflation", "langfristigesProduktivitätswachstum", "Lohnerhöhung"];
 
   const lines = vl
     .markLine({point: {fill: "transparent", size: 200}, opacity: 1})
-    .transform(vl.calculate("datum.key == 'rollierendeInflation' ? 'Rollierende Inflation**' : datum.key").as("key"))
+    .transform(vl.calculate(labelExpr("datum.key", t.series)).as("label"))
     .encode(
       vl.x().fieldT("Monat").axis(xAxis),
       vl.y().fieldQ("value").axis(yAxis(input)).scale({zero: false, nice: false}),
@@ -430,26 +599,24 @@ function makeFormel(input, wide) {
           legendY: 30,
           direction: "vertical",
           symbolOpacity: 1,
-          title: "Linien",
+          title: t.lines,
           symbolSize: 200,
           symbolType: "stroke",
-          values: ["Lohnerhöhung"]
+          values: ["Lohnerhöhung"],
+          labelExpr: labelExpr("datum.label", t.series)
         })
-        .scale({domain: [...indices, "rollierendeInflation", "langfristigesProduktivitätswachstum", "Lohnerhöhung"], range: colors}),
+        .scale({domain, range: colors}),
       vl.tooltip([
-        {field: "key", title: "Veränderung"},
-        {field: "value", title: "Wert", format: "+,.1%"},
-        {field: "Monat", title: "Monat", type: "temporal", format: "%b %y"}
+        {field: "label", title: t.tipChange},
+        {field: "value", title: t.tipValue, format: "+,.1%"},
+        {field: "Monat", title: t.tipMonth, type: "temporal", format: "%b %y"}
       ])
     )
     .data(lineData);
 
   const area = vl
     .markArea({opacity: 0.4})
-    .transform(
-      vl.calculate("datum.key == 'rollierendeInflation' ? 'Rollierende Inflation**' : datum.key").as("key"),
-      vl.calculate("datum.key == 'langfristigesProduktivitätswachstum' ? 'Produktivitätsgewinne***' : datum.key").as("key")
-    )
+    .transform(vl.calculate(labelExpr("datum.key", t.series)).as("label"))
     .encode(
       vl.x().fieldT("Monat"),
       vl.y().fieldQ("value"),
@@ -461,15 +628,16 @@ function makeFormel(input, wide) {
           symbolType: "square",
           legendX: 225,
           legendY: 70,
-          title: "Flächen",
+          title: t.areas,
           symbolSize: 200,
-          values: ["Rollierende Inflation**", "Produktivitätsgewinne***"]
+          values: ["rollierendeInflation", "langfristigesProduktivitätswachstum"],
+          labelExpr: labelExpr("datum.label", t.series)
         })
-        .scale({domain: [...indices, "Rollierende Inflation**", "Produktivitätsgewinne***", "Lohnerhöhung"], range: colors}),
+        .scale({domain, range: colors}),
       vl.tooltip([
-        {field: "key", title: "Veränderung"},
-        {field: "value", title: "Wert", format: "+,.1%"},
-        {field: "MonatTT", title: "Monat", type: "temporal", format: "%b %y"}
+        {field: "label", title: t.tipChange},
+        {field: "value", title: t.tipValue, format: "+,.1%"},
+        {field: "MonatTT", title: t.tipMonth, type: "temporal", format: "%b %y"}
       ])
     )
     .data(areaData);
@@ -477,7 +645,7 @@ function makeFormel(input, wide) {
   return vl.layer(area, lines, ruleAt(0).data(lineData));
 }
 
-function makeReallohn(input, wide) {
+function makeReallohn(input, wide, t) {
   const lineData = input.inputData.filter(aq.escape((d) => input.variablesLine.includes(d.key)));
   const areaData = input.inputData
     .filter(aq.escape((d) => input.variablesArea.includes(d.key)))
@@ -485,7 +653,7 @@ function makeReallohn(input, wide) {
 
   const lines = vl
     .markLine({point: {fill: "transparent", size: 200}, opacity: 1})
-    .transform(vl.calculate("(datum.value - 100) / 100").as("value"))
+    .transform(vl.calculate("(datum.value - 100) / 100").as("value"), vl.calculate(labelExpr("datum.key", t.series)).as("label"))
     .encode(
       vl.x().fieldT("Monat").axis(xAxis),
       vl.y().fieldQ("value").axis(yAxis(input)).scale({zero: false, nice: false}),
@@ -497,24 +665,25 @@ function makeReallohn(input, wide) {
           legendY: 30,
           direction: "vertical",
           symbolOpacity: 1,
-          title: "Linien",
+          title: t.lines,
           symbolSize: 200,
           symbolType: "stroke",
           labelLimit: 1000,
-          values: ["Reallohnindex"]
+          values: ["Reallohnindex"],
+          labelExpr: labelExpr("datum.label", t.series)
         })
         .scale({domain: indices, range: colors}),
       vl.tooltip([
-        {field: "key", title: "Index"},
-        {field: "value", title: "Wert", format: ",.1%"},
-        {field: "Monat", title: "Monat", type: "temporal", format: "%b %y"}
+        {field: "label", title: t.index},
+        {field: "value", title: t.tipValue, format: ",.1%"},
+        {field: "Monat", title: t.tipMonth, type: "temporal", format: "%b %y"}
       ])
     )
     .data(lineData);
 
   const area = vl
     .markArea({opacity: 0.4})
-    .transform(vl.calculate("(datum.value - 100) / 100").as("value"))
+    .transform(vl.calculate("(datum.value - 100) / 100").as("value"), vl.calculate(labelExpr("datum.key", t.series)).as("label"))
     .encode(
       vl.x().fieldT("Monat"),
       vl.y().fieldQ("value"),
@@ -526,16 +695,17 @@ function makeReallohn(input, wide) {
           symbolType: "square",
           legendX: 225,
           legendY: 70,
-          title: "Flächen",
+          title: t.areas,
           symbolSize: 200,
           labelLimit: 1000,
-          values: ["Tariflohnindex", "Verbraucherpreisindex"]
+          values: ["Tariflohnindex", "Verbraucherpreisindex"],
+          labelExpr: labelExpr("datum.label", t.series)
         })
         .scale({domain: indices, range: colors}),
       vl.tooltip([
-        {field: "key", title: "Index"},
-        {field: "value", title: "Wert", format: ",.1%"},
-        {field: "Monat", title: "Monat", type: "temporal", format: "%b %y"}
+        {field: "label", title: t.index},
+        {field: "value", title: t.tipValue, format: ",.1%"},
+        {field: "Monat", title: t.tipMonth, type: "temporal", format: "%b %y"}
       ])
     )
     .data(areaData);
@@ -543,18 +713,8 @@ function makeReallohn(input, wide) {
   return vl.layer(area, lines, ruleAt(0).data(lineData));
 }
 
-// Source and footnotes below the main chart (also written to the xlsx download).
-const footnotes = [
-  "Q: Statistik Austria, Eigene Berechnungen",
-  "* Produktivitätsindex wird aufgrund starker Schwankungen immer als gleitender Mittelwert (12 Monate) dargestellt.",
-  "** Gleitender Mittelwert (12 Monate) um 3 Monate zeitverzögert um Stand bei Verhandlungen widerzuspiegeln.",
-  "*** Gleitender Mittelwert über 48 Monate um langfristiges Produktivitätswachstum widerzuspiegeln.",
-  "Tariflohnindex: Basis 2006 und 2016 verkettet",
-  "Produktivitätsindex: Basis 2010, 2015 und 2020 verkettet",
-  "Verbraucherpreisindex: Gesamtindex Basis 2010, 2015 und 2020 verkettet, Gruppen VPI 2005 (COICOP 2018)"
-];
-
-function makeLogo(logoUrl) {
+// Logo with source and footnotes (i18n[lang].footnotes) below the main chart (also in the xlsx download).
+function makeLogo(logoUrl, footnotes) {
   const corners = [{y: 0, x: 0}, {y2: 1, x2: 1}];
   return vl.layer(
     vl
@@ -577,33 +737,35 @@ function makeLogo(logoUrl) {
 }
 
 // Main panel ("Index" or "Veränderung") above the Benya-Formel and Reallohnentwicklung panels.
-export function renderTracker({viz, selected, Index, Methode, startIndexDate, endIndexDate, maxPROD, logoUrl, config, wide = window.innerWidth > 900}) {
+export function renderTracker({viz, selected, Index, Methode, startIndexDate, endIndexDate, maxPROD, logoUrl, config, lang = "de", wide = window.innerWidth > 900}) {
+  const t = i18n[lang];
   const lines = vl
-    .layer(makeLines({axisFormat: ",.0f", tipFormat: ",.1f", gridDash: null, textValue: "value2"}, selected), ruleAt(100))
+    .layer(makeLines({axisFormat: ",.0f", tipFormat: ",.1f", gridDash: null, textValue: "value2"}, selected, t), ruleAt(100))
     .data(indexData(viz, selected, maxPROD))
     .width(wide ? 680 : 280)
     .height(wide ? 320 : 220)
     .title({
-      text: "Index",
-      subtitle: Methode === "Basisjahr" ? "Durchschnitt " + startIndexDate + " bis " + endIndexDate + " = 100" : startIndexDate + " = 100",
+      text: t.index,
+      subtitle: Methode === "Basisjahr" ? t.base(startIndexDate, endIndexDate) : startIndexDate + " = 100",
       align: "left",
       anchor: "start"
     });
 
   const changes = vl
-    .layer(ruleAt(0), makeLines({axisFormat: "+,.0%", tipFormat: "+,.1%", gridDash: null, textValue: "value"}, selected))
+    .layer(ruleAt(0), makeLines({axisFormat: "+,.0%", tipFormat: "+,.1%", gridDash: null, textValue: "value"}, selected, t))
     .data(changeData(viz, selected, maxPROD))
     .width(wide ? 680 : 280)
     .height(wide ? 320 : 220)
-    .title({text: "Veränderung des Index", subtitle: "im Vergleich zum Vorjahresmonat", align: "left", anchor: "start"});
+    .title({text: t.change, subtitle: t.changeSub, align: "left", anchor: "start"});
 
   const real = makeReallohn(
     {axisFormat: "+,.0%", variablesLine: ["Reallohnindex"], variablesArea: ["Tariflohnindex", "Verbraucherpreisindex"], inputData: flatIndexData(viz)},
-    wide
+    wide,
+    t
   )
     .width(wide ? 330 : 200)
     .height(wide ? 200 : 120)
-    .title({text: "Reallohnentwicklung", subtitle: "Tariflohn - Inflation", align: "left", anchor: "start"});
+    .title({text: t.real, subtitle: t.realSub, align: "left", anchor: "start"});
 
   const formel = makeFormel(
     {
@@ -612,16 +774,17 @@ export function renderTracker({viz, selected, Index, Methode, startIndexDate, en
       variablesArea: ["rollierendeInflation", "langfristigesProduktivitätswachstum"],
       inputData: flatChangeData(viz)
     },
-    wide
+    wide,
+    t
   )
     .width(wide ? 330 : 200)
     .height(wide ? 200 : 120)
-    .title({text: "Benya-Formel", subtitle: "Grundlage der Lohnforderungen", align: "left", anchor: "start"});
+    .title({text: t.benya, subtitle: t.benyaSub, align: "left", anchor: "start"});
 
   const panels = (wide ? vl.hconcat(formel, real) : vl.vconcat(formel, real)).resolve({legend: {fill: "independent", color: "independent"}});
 
   return vl
-    .vconcat(vl.hconcat(vl.vconcat(Index === "Index" ? lines : changes)), panels, ...(logoUrl ? [makeLogo(logoUrl)] : []))
+    .vconcat(vl.hconcat(vl.vconcat(Index === "Index" ? lines : changes)), panels, ...(logoUrl ? [makeLogo(logoUrl, t.footnotes)] : []))
     .config(config)
     .render({renderer: "svg"});
 }
@@ -647,64 +810,75 @@ function colorCheckboxes(input, palette) {
 }
 
 // Controls of the main tracker, with the labels and defaults of the notebook.
-export function trackerInputs({TLI, VPI, PROD}) {
+// Values stay German (they select data); labels follow `lang`.
+export function trackerInputs({TLI, VPI, PROD, lang = "de"}) {
+  const t = i18n[lang].inputs;
   const sparten = [...new Set(TLI.map((d) => d.Sparte))];
   const months = [...new Set(VPI.map((d) => d.Monat))].sort();
   const start = parseDate(months[0]);
   const end = parseDate(months[months.length - 1]);
+  const formatMonth = dateFormat(lang);
   return {
     Sparte: groupedSelect(
       sparten,
       [
-        {label: "Insgesamt", size: 1},
-        {label: "WKO-Systematik", size: 71},
-        {label: "Kollektivverträge", size: 52},
-        {label: "Gruppen", size: sparten.length - 124}
+        {label: t.groups[0], size: 1},
+        {label: t.groups[1], size: 71},
+        {label: t.groups[2], size: 52},
+        {label: t.groups[3], size: sparten.length - 124}
       ],
-      {label: "Tariflohn"}
+      {label: t.sparte}
     ),
     checkboxes: colorCheckboxes(
-      Inputs.checkbox(indices, {label: "Index", value: ["Tariflohnindex", "Produktivitätsindex", "Verbraucherpreisindex"]}),
+      Inputs.checkbox(indices, {
+        label: t.index,
+        value: ["Tariflohnindex", "Produktivitätsindex", "Verbraucherpreisindex"],
+        format: (key) => i18n[lang].series[key]
+      }),
       colors
     ),
-    Glättung: colorCheckboxes(Inputs.checkbox(["gleitende Mittelwerte"], {label: "Glättung*", value: ["gleitende Mittelwerte"]}), ["#2d5b5e"]),
+    Glättung: colorCheckboxes(
+      Inputs.checkbox(["gleitende Mittelwerte"], {label: t.smoothing, value: ["gleitende Mittelwerte"], format: () => t.movingAverages}),
+      ["#2d5b5e"]
+    ),
     Methode: buttonRadio(
       [
-        ["Ausgangsjahr", "Basisjahr"],
-        ["Ausgangsmonat", "Rollierend"]
+        [t.startYear, "Basisjahr"],
+        [t.startMonth, "Rollierend"]
       ],
-      {label: "Indexbasis", value: "Basisjahr"}
+      {label: t.method, value: "Basisjahr"}
     ),
     Index: buttonRadio(
       [
-        ["Indexwert", "Index"],
-        ["Veränderung", "Veränderung"]
+        [t.indexValue, "Index"],
+        [t.changeValue, "Veränderung"]
       ],
-      {label: "Werte", value: "Index"}
+      {label: t.values, value: "Index"}
     ),
     Zeit: rangeSlider({
       min: 24,
       max: d3.timeMonth.count(start, end),
       step: 1,
-      format: (d) => formatDate(d3.timeMonth.offset(start, d)),
+      format: (d) => formatMonth(d3.timeMonth.offset(start, d)),
       separator: " → ",
       color: "#2d5b5e",
-      label: "Zeitraum"
+      label: t.period
     }),
     Einheit: buttonRadio(
       [
-        ["Arbeitsstunde", "Produktivitätsindex je geleisteter Arbeitsstunde"],
-        ["ArbeitnehmerIn", "Produktivitätsindex je unselbstständig Beschäftigten"]
+        [t.perHour, "Produktivitätsindex je geleisteter Arbeitsstunde"],
+        [t.perPerson, "Produktivitätsindex je Erwerbstätigen"]
       ],
-      {label: "Produktivität pro", value: "Produktivitätsindex je geleisteter Arbeitsstunde"}
+      {label: t.productivityPer, value: "Produktivitätsindex je geleisteter Arbeitsstunde"}
     ),
-    Sektor: Inputs.select(new Set(PROD.map((d) => d.Sektor)), {label: "Produktivitätsindex", value: "Gesamt (VGR-Daten; Alle Sektoren)"}),
-    Produktgruppe: Inputs.select(new Set(VPI.map((d) => d.Produktgruppe)), {label: "Verbraucherpreisindex", value: "Gesamt"})
+    Sektor: Inputs.select(new Set(PROD.map((d) => d.Sektor)), {label: t.productivity, value: "Gesamt (VGR-Daten; Alle Sektoren)"}),
+    Produktgruppe: Inputs.select(new Set(VPI.map((d) => d.Produktgruppe)), {label: t.cpi, value: "Gesamt"})
   };
 }
 
 // Data and settings of the main tracker for the current selection; shared by the chart and the download.
-export function trackerState({TLI, VPI, PROD, Sparte, checkboxes, Glättung, Methode, Index, Zeit, Einheit, Sektor, Produktgruppe}) {
+export function trackerState({TLI, VPI, PROD, Sparte, checkboxes, Glättung, Methode, Index, Zeit, Einheit, Sektor, Produktgruppe, lang = "de"}) {
+  const formatDate = dateFormat(lang);
   const merged = mergeData({VPI, TLI, PROD, Produktgruppe, Sparte, Sektor, Einheit});
   const months = merged.map((d) => d.Monat);
   // Zeit counts months from the first VPI month of any group (the slider's start, see trackerInputs);
@@ -725,38 +899,73 @@ export function trackerState({TLI, VPI, PROD, Sparte, checkboxes, Glättung, Met
     endIndexDate: formatDate(parseDate(months[first + 11])),
     period: [months[first], months[last]].map((m) => formatDate(parseDate(m))),
     maxPROD: d3.max(PROD, (d) => d.Monat),
-    selection: {Sparte, Sektor, Einheit, Produktgruppe}
+    selection: {Sparte, Sektor, Einheit, Produktgruppe},
+    lang
   };
 }
 
 // Main tracker chart (notebook @wifo-viz/tarifloehne, cell "display").
 export function trackerChart(state, logoUrl) {
-  return renderTracker({...state, logoUrl, config: makeConfig()});
+  return renderTracker({...state, logoUrl, config: makeConfig({lang: state.lang})});
 }
 
-// "Metaller-Verhandlungen" scenario (notebook d/662b7dbdbc98b5f9). The notebook selects rows 129–200,
-// which was Oct 2021 onwards when the CSVs started in 2011; the window is anchored to that date here.
-export function scenarioChart({TLI, VPI, PROD, from = "2021-10-01"}) {
+// "Metaller-Verhandlungen" scenario (notebook d/662b7dbdbc98b5f9). Six wage rounds, from October (month
+// before the November round, index base) to the data cut-off. The window is fixed because the story text in
+// index.md / en/index.md is written for it: the figures in the text come from scenarioFacts, but the
+// wording (months named, "matched the Benya formula", ...) must be checked when moving `from`/`to`.
+export function scenarioData({TLI, VPI, PROD, from = "2020-10-01", to = "2026-08-01"}) {
   const merged = mergeData({
     VPI,
     TLI,
     PROD,
     Produktgruppe: "Gesamt",
     Sparte: "Fachverband Bergwerke und Stahl",
-    Sektor: "Produzierender Bereich (ÖNACE Abschnitte B-F)",
+    Sektor: "Gesamt (VGR-Daten; Alle Sektoren)",
     Einheit: "Produktivitätsindex je geleisteter Arbeitsstunde"
   });
   const first = merged.findIndex((d) => d.Monat === from);
-  const Zeit = [first, first + 71];
+  const Zeit = [first, merged.findIndex((d) => d.Monat === to)];
   const months = merged.map((d) => d.Monat);
+  return {viz: vizData({merged, smooth: false, Zeit, Methode: "Rollierend", baseLimit: 13}), Zeit, months};
+}
+
+// Values quoted in the scenario story, as shares (0.032 = 3.2%), read from the same table as the chart.
+export function scenarioFacts({viz}) {
+  const rows = viz.objects();
+  const at = (month) => rows.find((d) => d.Monat === month);
+  const last = rows[rows.length - 1];
+  return {
+    // growth since the index base (chart panel "Index")
+    growth: (key, month = last.Monat) => (at(month)[key] - 100) / 100,
+    // real wage vs. index base (panel "Reallohnentwicklung")
+    real: (month = last.Monat) => (at(month).Reallohnindex - 100) / 100,
+    // components of the Benya formula (panel "Benya-Formel")
+    wage: (month) => at(month).Lohnerhöhung,
+    inflation: (month) => at(month).rollierendeInflation,
+    productivity: (month) => at(month).langfristigesProduktivitätswachstum,
+    // CPI change vs. the same month of the previous year
+    cpi: (month) => at(month).VeränderungVerbraucherpreisindex
+  };
+}
+
+// Percentages for the story text: "32,4%" (de) or "32.4 percent" (en); `sign` adds "+" / "–".
+export function pct(value, {lang = "de", sign = false} = {}) {
+  const abs = Math.abs(value * 100).toFixed(1);
+  const prefix = value < 0 && Math.abs(value * 100) >= 0.05 ? "–" : sign ? "+" : "";
+  return lang === "de" ? `${prefix}${abs.replace(".", ",")}%` : `${prefix}${abs} percent`;
+}
+
+export function scenarioChart({viz, Zeit, months}, {lang = "de"} = {}) {
+  const formatDate = dateFormat(lang);
   return renderTracker({
-    viz: vizData({merged, smooth: false, Zeit, Methode: "Rollierend", baseLimit: 13}),
+    viz,
     selected: ["Tariflohnindex", "Verbraucherpreisindex"],
     Index: "Index",
     Methode: "Rollierend",
     startIndexDate: formatDate(parseDate(months[Zeit[0]])),
     endIndexDate: formatDate(parseDate(months[Zeit[0] + 12])),
-    config: makeConfig({font: "Century Gothic", time: null})
+    lang,
+    config: makeConfig({font: "Century Gothic", lang})
   });
 }
 
@@ -767,10 +976,10 @@ const xlsxMonth = (month) => ({value: new Date(month), type: Date, format: "mmm 
 const xlsxNumber = (value, format) => (value == null || Number.isNaN(value) ? null : {value, type: Number, format});
 
 // One row per month and one column per series, from folded {Monat, key, value} rows.
-function wideSheet(rows, columns, format, transform = (v) => v) {
+function wideSheet(rows, columns, format, monthLabel, transform = (v) => v) {
   const byMonth = d3.group(rows, (d) => d.Monat);
   return [
-    [xlsxHeader("Monat"), ...columns.map(([, label]) => xlsxHeader(label))],
+    [xlsxHeader(monthLabel), ...columns.map(([, label]) => xlsxHeader(label))],
     ...[...byMonth].map(([month, values]) => [
       xlsxMonth(month),
       ...columns.map(([key]) => xlsxNumber(transform(values.find((d) => d.key === key)?.value), format))
@@ -779,25 +988,27 @@ function wideSheet(rows, columns, format, transform = (v) => v) {
 }
 
 // The values shown in the three panels of the main tracker, plus the settings that produced them.
-function trackerSheets({viz, selected, Index, Methode, smooth, startIndexDate, endIndexDate, period, maxPROD, selection}) {
-  const series = indices.filter((key) => selected.includes(key)).map((key) => [key, key]);
+function trackerSheets({viz, selected, Index, Methode, smooth, startIndexDate, endIndexDate, period, maxPROD, selection, lang = "de"}) {
+  const {series: labels, base: baseText, footnotes, download: t} = i18n[lang];
+  const column = (key) => [key, labels[key]];
+  const series = indices.filter((key) => selected.includes(key)).map(column);
   const main =
     Index === "Index"
-      ? {sheet: "Index", data: wideSheet(indexData(viz, selected, maxPROD).objects(), series, "0.0")}
-      : {sheet: "Veränderung ggü. Vorjahr", data: wideSheet(changeData(viz, selected, maxPROD).objects(), series, "0.0%")};
-  const base = Methode === "Basisjahr" ? `Durchschnitt ${startIndexDate} bis ${endIndexDate} = 100` : `${startIndexDate} = 100`;
+      ? {sheet: "Index", data: wideSheet(indexData(viz, selected, maxPROD).objects(), series, "0.0", t.month)}
+      : {sheet: t.sheetChange, data: wideSheet(changeData(viz, selected, maxPROD).objects(), series, "0.0%", t.month)};
+  const base = Methode === "Basisjahr" ? baseText(startIndexDate, endIndexDate) : `${startIndexDate} = 100`;
   const info = [
-    ["Tariflohn-Tracker", "WIFO, https://data-science.wifo.ac.at/tariflohntracker/"],
-    ["Tariflohnindex", selection.Sparte],
-    ["Verbraucherpreisindex", selection.Produktgruppe],
-    ["Produktivitätsindex", `${selection.Sektor}, ${selection.Einheit}`],
-    ["Zeitraum", `${period[0]} bis ${period[1]}`],
-    ["Indexbasis", base],
-    ["Glättung", smooth ? "gleitender Mittelwert (12 Monate)" : "keine"],
-    ["Blatt Index / Veränderung", Index === "Index" ? "Indexwerte" : "Veränderung gegenüber dem Vorjahresmonat"],
-    ["Blatt Benya-Formel", "Veränderung gegenüber dem Vorjahresmonat"],
-    ["Blatt Reallohnentwicklung", "Veränderung gegenüber der Indexbasis"],
-    ["Heruntergeladen", new Date().toLocaleDateString("de-AT")],
+    [lang === "en" ? "Collective Wage Tracker" : "Tariflohn-Tracker", "WIFO, https://data-science.wifo.ac.at/tariflohntracker/"],
+    [labels.Tariflohnindex, selection.Sparte],
+    [labels.Verbraucherpreisindex, selection.Produktgruppe],
+    [labels.Produktivitätsindex, `${selection.Sektor}, ${selection.Einheit}`],
+    [t.period, `${period[0]} ${t.to} ${period[1]}`],
+    [t.base, base],
+    [t.smoothing, smooth ? t.smoothingOn : t.smoothingOff],
+    [t.sheetMainInfo, Index === "Index" ? t.indexValues : t.yoy],
+    [t.sheetBenyaInfo, t.yoy],
+    [t.sheetRealInfo, t.vsBase],
+    [t.downloaded, new Date().toLocaleDateString(t.dateLocale)],
     [],
     ...footnotes.map((note) => [note])
   ];
@@ -805,29 +1016,23 @@ function trackerSheets({viz, selected, Index, Methode, smooth, startIndexDate, e
     {sheet: "Info", data: info.map((row) => (row.length === 2 ? [xlsxHeader(row[0]), row[1]] : row)), columns: [{width: 28}, {width: 60}]},
     {...main, columns: [{width: 12}, ...series.map(() => ({width: 22}))], stickyRowsCount: 1},
     {
-      sheet: "Benya-Formel",
+      sheet: t.sheetBenya,
       data: wideSheet(
         flatChangeData(viz).objects(),
-        [
-          ["Lohnerhöhung", "Lohnerhöhung"],
-          ["rollierendeInflation", "Rollierende Inflation**"],
-          ["langfristigesProduktivitätswachstum", "Produktivitätsgewinne***"]
-        ],
-        "0.0%"
+        ["Lohnerhöhung", "rollierendeInflation", "langfristigesProduktivitätswachstum"].map(column),
+        "0.0%",
+        t.month
       ),
       columns: [{width: 12}, {width: 22}, {width: 22}, {width: 22}],
       stickyRowsCount: 1
     },
     {
-      sheet: "Reallohnentwicklung",
+      sheet: t.sheetReal,
       data: wideSheet(
         flatIndexData(viz).objects(),
-        [
-          ["Tariflohnindex", "Tariflohnindex"],
-          ["Verbraucherpreisindex", "Verbraucherpreisindex"],
-          ["Reallohnindex", "Reallohnindex"]
-        ],
+        ["Tariflohnindex", "Verbraucherpreisindex", "Reallohnindex"].map(column),
         "0.0%",
+        t.month,
         (v) => (v == null ? v : (v - 100) / 100)
       ),
       columns: [{width: 12}, {width: 22}, {width: 22}, {width: 22}],
@@ -837,11 +1042,11 @@ function trackerSheets({viz, selected, Index, Methode, smooth, startIndexDate, e
 }
 
 // Button that downloads the currently displayed values of the main tracker as .xlsx.
-export function downloadButton(state, {label = "Ausgewählte Daten herunterladen"} = {}) {
+export function downloadButton(state, {label = i18n[state.lang ?? "de"].download.label} = {}) {
   const icon = html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
     <path d="M6 1v7M3 5l3 3 3-3M1 10.5h10"/>
   </svg>`;
-  const button = html`<button type="button" class="download-button" title="Excel-Datei (.xlsx)">${icon}${label}</button>`;
+  const button = html`<button type="button" class="download-button" title=${i18n[state.lang ?? "de"].download.title}>${icon}${label}</button>`;
   button.onclick = async () => {
     button.disabled = true;
     try {

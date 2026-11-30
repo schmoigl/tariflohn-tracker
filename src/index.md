@@ -3,7 +3,7 @@ title: Tariflohn-Tracker
 ---
 
 ```js
-import {trackerInputs, trackerState, trackerChart, downloadButton, scenarioChart} from "./components/tracker.js";
+import {trackerInputs, trackerState, trackerChart, downloadButton, scenarioData, scenarioFacts, scenarioChart, pct} from "./components/tracker.js";
 
 const TLI = FileAttachment("data/TLI.csv").csv();
 const VPI = FileAttachment("data/VPI.csv").csv();
@@ -26,6 +26,13 @@ const Produktgruppe = Generators.input(inputs.Produktgruppe);
 
 ```js
 const tracker = trackerState({TLI, VPI, PROD, Sparte, checkboxes, Glättung, Methode, Index, Zeit, Einheit, Sektor, Produktgruppe});
+```
+
+```js
+// Scenario "Metaller-Verhandlungen": the figures in the story below are read from the chart data.
+const scenario = scenarioData({TLI, VPI, PROD});
+const f = scenarioFacts(scenario);
+const p = (value, sign = false) => pct(value, {lang: "de", sign});
 ```
 
 <div class="page-header">
@@ -51,22 +58,19 @@ Darüber hinaus lässt sich unter "Indexbasis" bestimmen, ob die Durchschnittswe
 <div class="inner-div">${inputs.Zeit}</div>
 <div class="inner-div">${trackerChart(tracker, logoUrl)}</div>
 <div class="inner-div">${inputs.Einheit}</div>
-<div class="inner-div">${inputs.Sektor}</div>
+<!-- Produktivitätsindex-Auswahl (inputs.Sektor) vorerst ausgeblendet: derzeit nur "Gesamt (VGR-Daten; Alle Sektoren)" verfügbar. Zum Einblenden wieder ein inner-div mit inputs.Sektor einfügen. -->
 <div class="inner-div">${inputs.Produktgruppe}</div>
 <div class="inner-div download">${downloadButton(tracker)}</div>
 
-Das unten abgebildete Szenario "Metaller-Verhandlungen" zeigt beispielhaft die Entwicklung des Tariflohnindex (TLI), des Verbraucherpreisindex (VPI), der laufenden Reallöhne und die Komponenten der Benya-Formel für die beiden letzten Kollektivvertragsabschlüsse jeweils im November der Jahre 2021 und 2022.
+Das unten abgebildete Szenario "Metaller-Verhandlungen" zeigt beispielhaft für die Metallindustrie (Fachverband Bergwerke und Stahl) die Entwicklung des Tariflohnindex (TLI), des Verbraucherpreisindex (VPI), der laufenden Reallöhne und die Komponenten der Benya-Formel über die letzten sechs Lohnrunden (72 Monate ab Oktober 2020). Damit sind die Kollektivvertragsabschlüsse von November 2020 bis November 2025 abgebildet (Datenstand: August 2026).
 
-Die Indexwerte für den TLI und den VPI zeigen, dass der Verbraucherpreisindex seit Oktober 2021 um 16,1% und der Tariflohnindex um 9,6% gestiegen ist. Die Verbraucherpreise steigen im Zeitverlauf kontinuierlich an. Im Gegensatz dazu werden die Kollektivvertragslöhne nur einmal jährlich, bei den Tarifverhandlungen im November, angehoben.
+Die Indexwerte für den TLI und den VPI zeigen, dass der Verbraucherpreisindex seit Oktober 2020 um ${p(f.growth("Verbraucherpreisindex"))} und der Tariflohnindex um ${p(f.growth("Tariflohnindex"))} gestiegen ist. Die Verbraucherpreise steigen im Zeitverlauf kontinuierlich an. Im Gegensatz dazu werden die Kollektivvertragslöhne nur einmal jährlich, bei den Tarifverhandlungen im November, angehoben.
 
-Daraus folgt in der Grafik rechts unten, dass die Reallöhne (rote Linie) ab März 2022 sinken, da die Lohnsteigerungen geringer waren als die Preissteigerungen. Die Lohnentwicklung ist in der Grafik als grüne Fläche dargestellt, die Preissteigerungen des VPI als blaue Fläche. Im Oktober 2022 beträgt der Reallohnverlust –8,0%. Aufgrund der Lohnverhandlungen im November steigen die Reallöhne wieder an, können aber die Preissteigerungen nicht aufholen. Da seit November 2022 die Preise bei gleichbleibenden Löhnen weiter gestiegen sind, hat sich auch der Reallohn weiter negativ entwickelt.
+Daraus ergibt sich in der Grafik rechts unten ein Sägezahnmuster der Reallöhne (rote Linie): Mit jedem Abschluss im November steigen sie sprunghaft an und sinken danach mit den laufenden Preissteigerungen bis zur nächsten Lohnrunde wieder ab. Die Lohnentwicklung ist in der Grafik als grüne Fläche dargestellt, die Preissteigerungen des VPI als blaue Fläche. Bis Ende 2021 bewegten sich die Reallöhne um das Ausgangsniveau vom Oktober 2020. Mit dem Inflationsschub sanken sie bis Oktober 2022 auf ${p(f.real("2022-10-01"), true)}. Die Abschlüsse in den Novembern 2022 und 2023 holten einen Großteil dieses Verlusts auf, im November 2024 erreichten die Reallöhne mit ${p(f.real("2024-11-01"), true)} kurzzeitig wieder das Ausgangsniveau. Seither sinken sie wieder: Nach dem Abschluss im November 2025 lagen sie bei ${p(f.real("2025-11-01"), true)}, im August 2026 bei ${p(f.real(), true)} gegenüber Oktober 2020.
 
-<div class="inner-div">${scenarioChart({TLI, VPI, PROD})}</div>
+<div class="inner-div">${scenarioChart(scenario)}</div>
 
-Die Gewerkschaften orientieren sich bei den Lohnverhandlungen an der Benya-Formel, deren Entwicklung in der Grafik links unten dargestellt ist. Dabei wird nicht die aktuelle Inflationsrate zugrunde gelegt, sondern der Mittelwert der letzten 12 Monatsraten zugrunde gelegt ("rollierende Inflation"). Hinzu kommt die mittelfristige gesamtwirtschaftliche Arbeitsproduktivität  – in unserem Tariflohnmonitor wird „mittelfristig“ als der Durchschnitt der letzten 48 Monate dargestellt. Für die Lohnverhandlungen im November 2021 zeigt sich, dass die Lohnsteigerungen der Benya-Formel entsprechend und sich aus der Summe der rollierenden Inflation und dem Produktivitätswachstum ergeben. Bei den Lohnverhandlungen im November 2022 hingegen wurde nur die rollierende Inflation abgegolten.
+Die Gewerkschaften orientieren sich bei den Lohnverhandlungen an der Benya-Formel, deren Entwicklung in der Grafik links unten dargestellt ist. Dabei wird nicht die aktuelle Inflationsrate zugrunde gelegt, sondern der Mittelwert der letzten 12 Monatsraten ("rollierende Inflation"). Hinzu kommt die mittelfristige gesamtwirtschaftliche Arbeitsproduktivität (reales BIP je geleisteter Arbeitsstunde laut Volkswirtschaftlicher Gesamtrechnung) – in unserem Tariflohnmonitor wird „mittelfristig“ als der Durchschnitt der letzten 48 Monate dargestellt. Im November 2020 wurde mit ${p(f.wage("2020-11-01"), true)} die rollierende Inflation (${p(f.inflation("2020-11-01"))}) abgegolten, nicht aber die Produktivitätsgewinne (${p(f.productivity("2020-11-01"))}). Bei den Lohnverhandlungen im November 2021 entsprach die Lohnsteigerung (${p(f.wage("2021-11-01"), true)}) der Benya-Formel, also der Summe aus rollierender Inflation (${p(f.inflation("2021-11-01"))}) und Produktivitätswachstum (${p(f.productivity("2021-11-01"))}). Im November 2022 wurde mit ${p(f.wage("2022-11-01"), true)} nur die rollierende Inflation (${p(f.inflation("2022-11-01"))}) abgegolten, nicht aber die Produktivitätsgewinne (${p(f.productivity("2022-11-01"))}). In den Jahren danach lagen die Abschlüsse auch unter der rollierenden Inflation: November 2023 ${p(f.wage("2023-11-01"), true)} (rollierende Inflation ${p(f.inflation("2023-11-01"))}), November 2024 ${p(f.wage("2024-11-01"), true)} (${p(f.inflation("2024-11-01"))}) und November 2025 ${p(f.wage("2025-11-01"), true)} (${p(f.inflation("2025-11-01"))}). Dass sich die Reallöhne nach den Abschlüssen 2023 und 2024 dennoch erholten, liegt daran, dass die rollierende Inflation der aktuellen Teuerung hinterherläuft: Im November 2023 und 2024 lag die Inflationsrate gegenüber dem Vorjahresmonat mit ${p(f.cpi("2023-11-01"))} bzw. ${p(f.cpi("2024-11-01"))} bereits deutlich unter der rollierenden Inflation. 2025 zog die Teuerung hingegen wieder an (November 2025: ${p(f.cpi("2025-11-01"))}), sodass der Abschluss von ${p(f.wage("2025-11-01"), true)} die laufenden Preissteigerungen nicht mehr ausgleicht.
 
 Zu beachten ist: Die Lohnentwicklung gibt die kollektivvertraglichen Mindestlöhne und nicht die Ist-Löhne wieder. Ist-Löhne sind Löhne, die sich ergeben, wenn mehr als kollektivvertraglich vereinbart bezahlt wird. Allerdings geben die Grafiken Auskunft über Veränderungen und nicht das Niveau, also die Höhe der Löhne. Dies ist deshalb wichtig, da im Großen und Ganzen die Ist-Löhne in einem ähnlichen Ausmaß wie die Kollektivvertragslöhne wachsen.
-
-*Anmerkung: Die Reihe Produktivitätsgewinne im Panel Benya-Formel wurde in der ursprünglichen Version vom 25.09.2023 falsch berechnet. Nach einer Änderung am 26.09.2023 (16:23 MEZ), wird sie nun korrekt dargestellt.*
-
 <div class="footer"></div>

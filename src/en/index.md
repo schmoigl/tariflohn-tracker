@@ -3,7 +3,7 @@ title: Collective Wage Tracker
 ---
 
 ```js
-import {trackerInputs, trackerState, trackerChart, downloadButton, scenarioChart} from "../components/tracker.js";
+import {trackerInputs, trackerState, trackerChart, downloadButton, scenarioData, scenarioFacts, scenarioChart, pct} from "../components/tracker.js";
 
 const TLI = FileAttachment("../data/TLI.csv").csv();
 const VPI = FileAttachment("../data/VPI.csv").csv();
@@ -12,7 +12,7 @@ const logoUrl = FileAttachment("../assets/wifo-logo-chart.png").url();
 ```
 
 ```js
-const inputs = trackerInputs({TLI, VPI, PROD});
+const inputs = trackerInputs({TLI, VPI, PROD, lang: "en"});
 const Sparte = Generators.input(inputs.Sparte);
 const checkboxes = Generators.input(inputs.checkboxes);
 const Glättung = Generators.input(inputs.Glättung);
@@ -25,7 +25,14 @@ const Produktgruppe = Generators.input(inputs.Produktgruppe);
 ```
 
 ```js
-const tracker = trackerState({TLI, VPI, PROD, Sparte, checkboxes, Glättung, Methode, Index, Zeit, Einheit, Sektor, Produktgruppe});
+const tracker = trackerState({TLI, VPI, PROD, Sparte, checkboxes, Glättung, Methode, Index, Zeit, Einheit, Sektor, Produktgruppe, lang: "en"});
+```
+
+```js
+// Scenario "Metalworkers' Negotiations": the figures in the story below are read from the chart data.
+const scenario = scenarioData({TLI, VPI, PROD});
+const f = scenarioFacts(scenario);
+const p = (value, sign = false) => pct(value, {lang: "en", sign});
 ```
 
 <div class="page-header">
@@ -53,19 +60,19 @@ Furthermore, under "Index base" it can be determined whether the average values 
 <div class="inner-div">${inputs.Zeit}</div>
 <div class="inner-div">${trackerChart(tracker, logoUrl)}</div>
 <div class="inner-div">${inputs.Einheit}</div>
-<div class="inner-div">${inputs.Sektor}</div>
+<!-- Productivity index select (inputs.Sektor) hidden for now: only "Gesamt (VGR-Daten; Alle Sektoren)" is available. To show it again, add back an inner-div with inputs.Sektor. -->
 <div class="inner-div">${inputs.Produktgruppe}</div>
-<div class="inner-div download">${downloadButton(tracker, {label: "Download selected data"})}</div>
+<div class="inner-div download">${downloadButton(tracker)}</div>
 
-The "Metalworkers' Negotiations" scenario shows, by way of example, the development of the Collective Wage Index (TLI), the Consumer Price Index (CPI), the current real wages and the components of the Benya formula for the last two collective agreements in November of each of the years 2021 and 2022.
+The "Metalworkers' Negotiations" scenario shows, by way of example for the metal industry (Fachverband Bergwerke und Stahl), the development of the Collective Wage Index (TLI), the Consumer Price Index (CPI), current real wages and the components of the Benya formula over the last six wage rounds (72 months from October 2020). It thus covers the collective agreements from November 2020 to November 2025 (data as of August 2026).
 
-The index values for the TLI and the CPI show that the consumer price index has increased by 16.1 percent and the collectively agreed wage index by 9.6 percent since October 2021. Consumer prices are rising steadily over time. In contrast, collective agreement wages are only increased once a year, during the collective bargaining negotiations in November.
+The index values for the TLI and the CPI show that the consumer price index has increased by ${p(f.growth("Verbraucherpreisindex"))} and the collectively agreed wage index by ${p(f.growth("Tariflohnindex"))} since October 2020. Consumer prices are rising steadily over time. In contrast, collective agreement wages are only increased once a year, during the collective bargaining negotiations in November.
 
-It follows from this in the graph on the bottom right that real wages (red line) will fall from March 2022, as wage increases were lower than price increases. The wage development is shown in the graph as a green area, the CPI price increases as a blue area. In October 2022, the real wage loss is –8.0 percent. Due to the wage negotiations in November, real wages rise again, but cannot catch up with the price increases. Since prices have continued to rise since November 2022 while wages have remained unchanged, the real wage has also continued to develop negatively.
+This produces a sawtooth pattern of real wages (red line) in the graph on the bottom right: with each agreement in November they jump up, and then fall again with ongoing price increases until the next wage round. The wage development is shown as a green area, the CPI price increases as a blue area. Until the end of 2021, real wages moved around their October 2020 starting level. With the surge in inflation, they fell to ${p(f.real("2022-10-01"), true)} by October 2022. The agreements in November 2022 and 2023 made up for most of this loss, and in November 2024 real wages briefly returned to their starting level (${p(f.real("2024-11-01"), true)}). Since then they have been falling again: after the November 2025 agreement they stood at ${p(f.real("2025-11-01"), true)}, and in August 2026 at ${p(f.real(), true)} compared with October 2020.
 
-<div class="inner-div">${scenarioChart({TLI, VPI, PROD})}</div>
+<div class="inner-div">${scenarioChart(scenario, {lang: "en"})}</div>
 
-The trade unions base their wage negotiations on the Benya formula, the development of which is shown in the graph on the left below. This is not based on the current inflation rate, but on the average of the last 12 monthly rates ("rolling inflation"). Added to this is the medium-term overall economic labour productivity – in our Collective Wage Monitor the average of the last 48 months. For the wage negotiations in November 2021, it is then shown that the wage increases are the sum of rolling inflation and half of productivity growth. In the November 2022 wage negotiations, on the other hand, only rolling inflation was compensated.
+The trade unions base their wage negotiations on the Benya formula, the development of which is shown in the graph on the left below. This is not based on the current inflation rate, but on the average of the last 12 monthly rates ("rolling inflation"). Added to this is the medium-term overall economic labour productivity (real GDP per hour worked according to the national accounts) – in our Collective Wage Monitor the average of the last 48 months. In November 2020, the increase of ${p(f.wage("2020-11-01"), true)} compensated for rolling inflation (${p(f.inflation("2020-11-01"))}), but not for productivity gains (${p(f.productivity("2020-11-01"))}). In the November 2021 wage negotiations, the wage increase (${p(f.wage("2021-11-01"), true)}) matched the Benya formula, i.e. the sum of rolling inflation (${p(f.inflation("2021-11-01"))}) and productivity growth (${p(f.productivity("2021-11-01"))}). In November 2022, the increase of ${p(f.wage("2022-11-01"), true)} only compensated for rolling inflation (${p(f.inflation("2022-11-01"))}), but not for productivity gains (${p(f.productivity("2022-11-01"))}). In the following years, the agreements were also below rolling inflation: November 2023 ${p(f.wage("2023-11-01"), true)} (rolling inflation ${p(f.inflation("2023-11-01"))}), November 2024 ${p(f.wage("2024-11-01"), true)} (${p(f.inflation("2024-11-01"))}) and November 2025 ${p(f.wage("2025-11-01"), true)} (${p(f.inflation("2025-11-01"))}). Real wages nevertheless recovered after the 2023 and 2024 agreements because rolling inflation lags behind current inflation: in November 2023 and 2024, the year-on-year inflation rate of ${p(f.cpi("2023-11-01"))} and ${p(f.cpi("2024-11-01"))} respectively was already well below rolling inflation. In 2025, by contrast, inflation picked up again (November 2025: ${p(f.cpi("2025-11-01"))}), so the ${p(f.wage("2025-11-01"), true)} agreement no longer offsets current price increases.
 
 Please note: The wage development reflects the collectively agreed minimum wages and not the actual wages. Actual wages are wages that result when more is paid than agreed in the collective agreement. However, the graphs provide information on changes and not the level, i.e., the amount of wages. This is important because, by and large, actual wages grow at a similar rate as wages under collective agreements.
 
